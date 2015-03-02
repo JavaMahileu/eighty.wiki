@@ -36,5 +36,7 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 `И теперь все готово для запуска проекта.`
 
- 
-
+ Для сборки проекта имеются следующие .bat - файлы:
+* dirty_build.bat - собирается development версия, unit - тесты для кода на javascript, интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. 
+* commit_build.bat - собирается production версия, unit - все тесты, jUnit и интеграционные, проверки Code Quality с помощью findbugs, pmd, checkstyle выполняются. 
+* dirty_deploy.bat - собирается development версия, unit - тесты для кода на javascript, интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. Собранный билд заливается на tomcat 7. 
