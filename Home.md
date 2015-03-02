@@ -26,11 +26,15 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 Для запуска проекта необходимо установить [Maven 3](http://maven.apache.org/download.cgi) и [msysgit](http://msysgit.github.io/). 
 
-Контроль версий осуществляется с помощью Github. Для работы с проектом с Github нужно установить [HubFlow](https://github.com/datasift/gitflow) и [cygwin](https://www.cygwin.com/). 
+Контроль версий осуществляется с помощью Github. Для работы с проектом с Github нужно установить [HubFlow](https://github.com/datasift/gitflow) и [cygwin](https://www.cygwin.com/). Скачать исходники проекта можно, используя команду 
+
+`git clone https://github.com/EPAMMogilev/eighty`
 
 Здесь [demo](http://evbymogsd0030.minsk.epam.com:7080/eighty/)-версия и [sonar](http://evbymogsd0030/sonar/dashboard/index/1908) проекта. 
 
-Для запуска интеграционных тестов нужно скачать Firefox Portable 34.0.5 и прописать переменную среды   FF_PORTABLE = path_to_Firefox_Portable_directory/App/firefox.exe
+Для запуска интеграционных тестов нужно скачать и установить Firefox Portable 34.0.5 и прописать переменную среды: 
+
+`FF_PORTABLE = path_to_Firefox_Portable_directory/App/firefox.exe`
 
  Для сборки проекта имеются следующие .bat-файлы:
 * dirty_build.bat - собирается development версия, unit-тесты для кода на javascript, интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. 
