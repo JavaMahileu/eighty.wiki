@@ -28,7 +28,7 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 Контроль версий осуществляется с помощью Github. Для работы с проектом с Github нужно установить [HubFlow](https://github.com/datasift/gitflow) и [cygwin](https://www.cygwin.com/). 
 
-Здесь [demo](http://evbymogsd0030.minsk.epam.com:7080/eighty/)-версия и [sonar](evbymogsd0030/sonar/dashboard/index/1908) проекта. 
+Здесь [demo](http://evbymogsd0030.minsk.epam.com:7080/eighty/)-версия и [sonar](http://evbymogsd0030/sonar/dashboard/index/1908) проекта. 
 
 `Чтобы запустить проект необходимо сначала установить maven 3, msysgit (выбрать`
 `опцианально командную строку операционной системы), cygwin, HubFlow. Скачать исходники проекта `
