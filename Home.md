@@ -37,6 +37,6 @@ Neo4j - это высокопроизводительная, NoSQL база да
 `FF_PORTABLE = path_to_Firefox_Portable_directory/App/firefox.exe`
 
  Для сборки проекта имеются следующие .bat-файлы:
-* dirty_build.bat - собирается development версия, unit-тесты для кода на javascript, интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. 
+* dirty_build.bat - собирается development версия, unit-тесты и интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. 
 * commit_build.bat - собирается production версия, выполняются все тесты, jUnit и интеграционные, а также проверки Code Quality с помощью findbugs, pmd, checkstyle. 
-* dirty_deploy.bat - собирается development версия, unit-тесты для кода на javascript, интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. Собранный билд заливается на tomcat 7. 
+* dirty_deploy.bat - собирается development версия, unit-тесты и интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. Собранный билд заливается на tomcat 7. 
