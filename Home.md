@@ -32,7 +32,7 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 Здесь [demo](http://evbymogsd0030.minsk.epam.com:7080/eighty/)-версия и [sonar](http://evbymogsd0030/sonar/dashboard/index/1908) проекта. 
 
-Для запуска интеграционных тестов нужно скачать и установить Firefox Portable 34.0.5 и прописать переменную среды: 
+Для запуска интеграционных тестов нужно скачать и установить [Firefox Portable 34.0.5](http://mozilla-firefox-portable.en.uptodown.com/download/92825) и прописать переменную среды: 
 
 `FF_PORTABLE = path_to_Firefox_Portable_directory/App/firefox.exe`
 
