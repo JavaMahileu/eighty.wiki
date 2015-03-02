@@ -9,7 +9,7 @@
   *  Есть фильтр вопросов по тегам, содержимому.
   *  Каждый пользователь может повысить рейтинг вопроса.
 
-В проекте использовано много технологий - от широко используемых до узкоспециализированных. В качестве back-end-а используется графовая БД Neo4j, Spring Framework (REST-сервис и Spring Data). Во front-end используется jQuery, Bootstrap, AngularJS. Тестирование приложения основано на использовании JUnit, Karma. Хранение и доступ к репозитарию осуществляется черз Github. Сборка проекта через Maven, NodeJS, Bower. Swagger используется для документирования API проекта. 
+В проекте использовано много технологий - от широко используемых до узкоспециализированных. В качестве back-end-а используется графовая БД Neo4j, Spring Framework (REST-сервис и Spring Data). Во front-end используется jQuery, Bootstrap, AngularJS. Тестирование приложения основано на использовании JUnit, Karma, Protractor. Хранение репозитария осуществляется на Github. Сборка проекта через Maven, NodeJS, Bower. Swagger используется для документирования API проекта. 
 
 Клиент работает с данными, хранящимися в Neo4j, через клиентскую часть предоставляемую AngularJS и серверную часть от Spring (REST-сервис и Spring Data). Страница отрисовывается через директивы и контроллеры AngularJS. Данные в контроллеры приходят от сервисов (crudFactory и $eightyStore).
 
@@ -26,7 +26,7 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 Для запуска проекта необходимо установить [Maven 3](http://maven.apache.org/download.cgi) и [msysgit](http://msysgit.github.io/). 
 
-Контроль версий осуществляется с помощью Github. Для работы с проектом на Github нужно установить [HubFlow](https://github.com/datasift/gitflow) и [cygwin](https://www.cygwin.com/). 
+Контроль версий осуществляется с помощью Github. Для работы с проектом с Github нужно установить [HubFlow](https://github.com/datasift/gitflow) и [cygwin](https://www.cygwin.com/). 
 
 Здесь [demo](http://evbymogsd0030.minsk.epam.com:7080/eighty/)-версия и [sonar](evbymogsd0030/sonar/dashboard/index/1908) проекта. 
 
