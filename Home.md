@@ -30,7 +30,7 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 Здесь [demo](http://evbymogsd0030.minsk.epam.com:7080/eighty/)-версия и [sonar](http://evbymogsd0030/sonar/dashboard/index/1908) проекта. 
 
-Для запуска интеграционных тестов нужно скачать Firefox Portable 34.0.5 и прописать переменную среды FF_PORTABLE = path_to_Firefox_Portable_directory/App/firefox.exe
+Для запуска интеграционных тестов нужно скачать Firefox Portable 34.0.5 и прописать переменную среды   FF_PORTABLE = path_to_Firefox_Portable_directory/App/firefox.exe
 
  Для сборки проекта имеются следующие .bat-файлы:
 * dirty_build.bat - собирается development версия, unit-тесты для кода на javascript, интеграционные тесты, проверки Code Quality с помощью findbugs, pmd, checkstyle не выполняются. 
