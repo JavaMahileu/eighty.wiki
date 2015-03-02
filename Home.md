@@ -31,7 +31,7 @@ Neo4j - это высокопроизводительная, NoSQL база да
 
 `Чтобы запустить проект необходимо сначала установить maven 3, msysgit (выбрать`
 `опцианально командную строку операционной системы), cygwin, HubFlow. Скачать исходники проекта `
-`через git clone (более подробно смотри Readme.md).`
+`через git clone (более подробно смотри Readme.md). Для запуска интеграционных тестов скачать [Firefox Portable 34.0.5](http://mozilla-firefox-portable.en.uptodown.com/download/92825) и прописать переменную среды **FF_PORTABLE=path_to_Firefox_Portable/App/firefox.exe**`
 
 `И теперь все готово для запуска проекта.`
 
