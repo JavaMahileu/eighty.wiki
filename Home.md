@@ -23,8 +23,10 @@
 * Maven 3. Используется при сборке приложения. 
 * Msysgit. Используется при сборке приложения. 
 * Cygwin. Используется для работы с Gitbub.
-* Hubflow. Используется для работы с Gitbub.
+* HubFlow. Используется для работы с Gitbub.
 * Firefox Portable 34.0.5. Используется для запуска интеграционных тестов.
+
+Вместо cygwin и HubFlow можно использовать GitFlow.
 
 ### Установка Maven 3
 
@@ -43,18 +45,121 @@
 
 1. Скачать файл установки [cygwin](https://cygwin.com/install.html) и запустить его.
 2. На вкладке Choose a download soarce выбрать `Install from internet`, на вкладке Select Your Internet Connection - `Direct Connection`.
-3. На вкладке Select Packages дополнительно выбрать `git` и `wget`.
+3. На вкладке Select Packages дополнительно выбрать `git` и `wget`.  
 
-### Установка Hubflow 
+### Установка HubFlow 
 
-1. Запустить cygwin и скачать [HubFlow](https://github.com/datasift/gitflow), для чего выполнить команду  
+1. Скачать [HubFlow](https://github.com/datasift/gitflow), для чего выполнить команду  
 `git clone https://github.com/datasift/gitflow`  
 2. Перейти в созданную папку  
 `cd gitflow`  
-3. Из данной папки запустить cygwin с правами администратора и выполнить команду  
+3. Если планируете работать с GitHub через cygwin, то из данной папки запустить cygwin с правами администратора и выполнить команду  
 `./install.sh`  
 В случае, если будет выведено сообщение об ошибке `Cygwin - '\r': command not found - .bashrc / .bash_profile`, выполнить следующую команду:  
-`bash -x -o igncr install.sh`
+`bash -x -o igncr install.sh`  
+Если планируете работать с GitHub через Git bash, то следует создать в данной папке файл `install.bat`, содержащий следующий скрипт: 
+ 
+    ````
+        @echo off
+        setlocal
+        if not "%~1"=="" set GIT_HOME=%~f1
+        if "%GIT_HOME%"=="" call :FindGitHome "git.cmd"
+
+        if exist "%GIT_HOME%" goto :GitHomeOK
+
+        echo MsysGit installation directory not found.>&2
+        echo Try to give the directory name on the command line:>&2
+        echo   %0 "%ProgramFiles%\Git"
+        endlocal
+        exit /B 1
+
+        :GitHomeOK
+        set ERR=0
+
+        echo Installing hubflow into "%GIT_HOME%"...
+
+        call :ChkGetopt getopt.exe || set ERR=1
+        if %ERR%==1 goto :End
+        echo getopt.exe... Found
+
+        if not exist "%GIT_HOME%\bin\git-hf" goto :Install
+        echo hubflow is already installed.>&2
+        set /p mychoice="Do you want to replace it [y/n]"
+        if "%mychoice%"=="y" goto :DeleteOldFiles
+        goto :Abort
+
+        :DeleteOldFiles
+        echo Deleting old files...
+        for /F %%i in ("%GIT_HOME%\git-hf*" "%GIT_HOME%\hubflow-*") do if exist "%%~fi" del /F /Q "%%~fi"
+
+        :Install
+        echo Copying files...
+        ::goto :EOF
+        xcopy "%~dp0\git-hf"            "%GIT_HOME%\bin"                 /Y /R /F
+        if errorlevel 4 if not errorlevel 5 goto :AccessDenied
+        if errorlevel 1 set ERR=1
+        xcopy "%~dp0\git-hf*"           "%GIT_HOME%\bin"                 /Y /R /F || set ERR=1
+        xcopy "%~dp0\hubflow-*"           "%GIT_HOME%\bin"                 /Y /R /F || set ERR=1
+        xcopy "%~dp0\shFlags\src\shflags" "%GIT_HOME%\bin\hubflow-shFlags" /Y /R /F || set ERR=1
+
+        if %ERR%==1 choice /T 30 /C Y /D Y /M "Some unexpected errors happened. Sorry, you'll have to fix them by yourself."
+
+        :End
+        endlocal & exit /B %ERR%
+        goto :EOF
+
+        :AccessDenied
+        set ERR=1
+        echo.
+        echo You should run this script with "Full Administrator" rights:>&2
+        echo - Right-click with Shift on the script from the Explorer>&2
+        echo - Select "Run as administrator">&2
+        choice /T 30 /C YN /D Y /N >nul
+        goto :End
+
+        :Abort
+        echo Installation canceled.>&2
+        set ERR=1
+        goto :End
+
+        :ChkGetopt
+        :: %1 is getopt.exe
+        if exist "%GIT_HOME%\bin\%1" goto :EOF
+        if exist "%~f$PATH:1" goto :EOF
+        echo %GIT_HOME%\bin\%1 not found.>&2
+        echo You have to install this file manually. See the hubflow README.
+        exit /B 1
+
+        :FindGitHome
+        setlocal
+        set GIT_CMD_DIR=%~dp$PATH:1
+        if "%GIT_CMD_DIR%"=="" endlocal & goto :EOF
+        endlocal & set GIT_HOME=%GIT_CMD_DIR:~0,-5%
+        goto :EOF
+    ````  
+После чего из папки gitflow запустить cmd с правами администратора и выполнить команду  
+`install.bat "C:\Program Files (x86)\Git"`  
+В ответ на вопрос: `Does C:\Program Files (x86)\Git\bin\hubflow-shFlags specify a file name or directory name on the target (F = file, D = directory)?`, выбрать вариант `f`. 
+
+### Настройка msysgit или cygwin для работы с GitHub
+
+1. Запустить Git Bash либо cygwin.  
+2. Cоздать файл `your_home_directory\.bashrc`, в котором прописать  
+  
+    ````
+        eval `ssh-agent -s`
+        ssh-add ~/.ssh/id_rsa
+        ssh -T git@github.com
+    ````  
+`id_rsa` - [ключ SSH] (https://help.github.com/articles/generating-ssh-keys/), который предварительно должен быть создан.  
+3. Прописать в консоли свои данные  
+  
+    ````
+        git config --global user.name YourName
+        git config --global user.email YourEmail
+    ````    
+4. Для настройки переносов строк выполнить команду  
+`git config --global core.autocrlf false`   
 
 ### Установка Firefox Portable 34.0.5
 
@@ -65,11 +170,11 @@
 
 1. После того, как рабочая среда установлена, следует скачать исходники из Github, используя команду  
 `git clone https://github.com/EPAMMogilev/eighty`
-2. После этого требуется перейти в папку с проектом и инициализировать локальный репозиторий  
+2. После этого требуется перейти в папку с проектом и инициализировать локальный репозиторий. Если Вы используете HubFlow, выполняются следующие команды:  
 `cd eighty`  
-`git hf init`
-3. Затем можно создавать фича-бранчи  
-`git hf feature start [##feature_name##]`
+`git hf init`  
+3. Затем можно создавать фича-бранчи. Фича-бранч создается следующим образом с использованием HubFlow:  
+`git hf feature start [##feature_name##]`  
 
 ## Сборка проекта
 
