@@ -11,7 +11,7 @@
 
 При работе над приложением использованы следующие технологии: 
 
-1. [AngularJS](https://angularjs.org/) - javascript-фреймворк от команды Google.
+1. [AngularJS](https://angularjs.org/) - javascript-фреймворк от команды Google. В статье [Angular Style Guide] (https://github.com/johnpapa/angular-styleguide) приведены рекомендации по стилю кода AngularJS.
 2. [Neo4j](http://neo4j.com/) - база данных. 
 3. [Spring](http://spring.io/) - Java-фреймворк для создания REST-сервиса и доступа к базе данных.
 4. [Bootstrap](http://getbootstrap.com/) - Фрейморк стилей для html-страниц.
