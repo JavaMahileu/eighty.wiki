@@ -200,5 +200,5 @@
         </server>
     ````  
 Перед выполнением заливки сервер должен быть запущен.
- 
-![process build diagram](https://cloud.githubusercontent.com/assets/8478574/6572708/69214a9e-c725-11e4-956a-97b1991af7e6.png)
+
+[Диаграмма сборки проекта] (https://cloud.githubusercontent.com/assets/8478574/6572708/69214a9e-c725-11e4-956a-97b1991af7e6.png)
