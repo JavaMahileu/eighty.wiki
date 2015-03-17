@@ -190,7 +190,7 @@
         <role rolename="manager-script"/>
         <user username="tomcat-script" password="s3cret" roles="standard,manager-script"/>
     ````  
-а в файл *user_home_directory\.m2\settings.xml*:
+а в файл *user_home_directory\\.m2\settings.xml*:
   
     ```` 
         <server>
