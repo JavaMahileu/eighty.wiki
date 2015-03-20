@@ -48,11 +48,12 @@
 
 ### Установка HubFlow 
 
-1. Скачать [HubFlow](https://github.com/datasift/gitflow), для чего выполнить команду  
+1. Скачать и установить `getopt.exe` из  [пакета util-linux ](http://gnuwin32.sourceforge.net/packages/util-linux-ng.htm) в `C:\Program Files (86)\Git\bin`. (Только `getopt.exe`, другие файлы util-linux не используются при установке). Также установить `libintl3.dll` и `libiconv2.dll` из пакета  Dependencies ([libintl](http://gnuwin32.sourceforge.net/packages/libintl.htm) и [libiconv](http://gnuwin32.sourceforge.net/packages/libiconv.htm)), в ту же папку.
+2. Скачать [HubFlow](https://github.com/datasift/gitflow), для чего выполнить команду  
 `git clone https://github.com/datasift/gitflow`  
-2. Перейти в созданную папку  
+3. Перейти в созданную папку  
 `cd gitflow`  
-3. Если планируете работать с GitHub через cygwin, то из данной папки запустить cygwin с правами администратора и выполнить команду  
+4. Если планируете работать с GitHub через cygwin, то из данной папки запустить cygwin с правами администратора и выполнить команду  
 `./install.sh`  
 В случае, если будет выведено сообщение об ошибке `Cygwin - '\r': command not found - .bashrc / .bash_profile`, выполнить следующую команду:  
 `bash -x -o igncr install.sh`  
