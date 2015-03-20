@@ -48,7 +48,7 @@
 
 ### Установка HubFlow 
 
-1. Скачать и установить `getopt.exe` из  [пакета util-linux ](http://gnuwin32.sourceforge.net/packages/util-linux-ng.htm) в `C:\Program Files (86)\Git\bin`. (Только `getopt.exe`, другие файлы util-linux не используются при установке). Также установить `libintl3.dll` и `libiconv2.dll` из пакета  Dependencies ([libintl](http://gnuwin32.sourceforge.net/packages/libintl.htm) и [libiconv](http://gnuwin32.sourceforge.net/packages/libiconv.htm)), в ту же папку.
+1. Скачать `getopt.exe` из  [пакета util-linux ](http://gnuwin32.sourceforge.net/packages/util-linux-ng.htm) и поместить в папку `C:\Program Files (86)\Git\bin`. (Только `getopt.exe`, другие файлы util-linux не используются при установке). Также скачать `libintl3.dll` и `libiconv2.dll` из пакета  Dependencies ([libintl](http://gnuwin32.sourceforge.net/packages/libintl.htm) и [libiconv](http://gnuwin32.sourceforge.net/packages/libiconv.htm)), в поместить их же папку.
 2. Скачать [HubFlow](https://github.com/datasift/gitflow), для чего выполнить команду  
 `git clone https://github.com/datasift/gitflow`  
 3. Перейти в созданную папку  
