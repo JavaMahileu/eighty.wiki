@@ -44,7 +44,7 @@
 
 1. Скачать файл установки [cygwin](https://cygwin.com/install.html) и запустить его.
 2. На вкладке Choose a download soarce выбрать `Install from internet`, на вкладке Select Your Internet Connection - `Direct Connection`.
-3. На вкладке Select Packages дополнительно выбрать `git` и `wget`.  
+3. На вкладке Select Packages дополнительно выбрать `git` и `wget`. Для этого ввести в поле ввода `git`, затем выбрать `Devel Default` и нажать на `Skip` напротив `git`, в результате вместо `Skip` отобразится версия `git`. Затем ввести в поле ввода `wget`, выбрать `Web Default` и нажать на `Skip` напротив `wget`, в результате вместо `Skip` отобразится версия `wget`. Затем нажать на кнопку `Next`.
 
 ### Установка HubFlow 
 
